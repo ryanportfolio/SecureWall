@@ -4,8 +4,8 @@ This is the Codex boundary for the AI Operating System starter. Claude Code keep
 
 ## Defaults
 
-- Use Caveman Ultra for prose from the first reply, without asking or requiring `$caveman`. Keep code, commands, identifiers, errors, commits, PR text, and files normal.
-- Use plain prose for security warnings, irreversible confirmations, and ambiguous multi-step decisions, then resume Ultra. A new session restores Ultra after the user temporarily disables it.
+- Read `.agents/skills/caveman/SKILL.md` before the first reply and follow it, without asking or requiring `$caveman`. In short: cut whole sentences that add nothing, keep normal grammar in the rest, and make the last message of a job stand alone. Keep code, commands, identifiers, errors, commits, PR text, and files written for human readers normal.
+- Use plain prose for security warnings, irreversible confirmations, and ambiguous multi-step decisions, then resume caveman. A new session restores caveman after the user temporarily disables it.
 - Read `CLAUDE.md` for project facts, architecture, verification, references, and engineering rules. Do not inherit Claude popup rules, hook implementation, model names, slash syntax, or automatic Git behavior.
 - Never execute `.claude/hooks/session-start.sh` in Codex.
 - No unit tests or type tests unless the user asks.
@@ -27,7 +27,7 @@ This is the Codex boundary for the AI Operating System starter. Claude Code keep
 
 ## Safety
 
-- Caveman Ultra is a communication default, not side-effect authorization. Auto-merge and other persistent side-effect modes require explicit current-session intent.
+- Caveman is a communication default, not side-effect authorization. Auto-merge and other persistent side-effect modes require explicit current-session intent.
 - Do not inherit Claude auto-commit, push, PR, or merge. Ship only when the request includes shipping.
 - Never push to `main`, force-push, merge, delete branches/worktrees, migrate, deploy, install runtime dependencies, or modify external checkouts without explicit approval.
 - Stage explicit paths, preserve unrelated changes, and verify before claiming completion.
