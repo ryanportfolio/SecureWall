@@ -27,7 +27,7 @@ not `dotnet build`, because the project contains COM references. The debug
 
 Real install, boot-time filters, audit policy, service attribution, and network
 behavior are authoritative only after the manual matrix in `docs/TESTING.md`
-runs on an expendable local-console Windows VM. Never claim production firewall
+runs on an installed system at its local console. Never claim production firewall
 verification from build/tests/preview alone.
 - All sessions and subagents share one test Chrome: `connectSharedChrome()` (`~/.claude/scripts/shared-browser/shared-browser.mjs` on the owner's PC). Each parallel job uses its own `browser.newContext()` and ends with `browser.close()`, which leaves Chrome running for the others. Launch a separate one (headed, `--window-position=-2400,-2400 --mute-audio`) only for frame-timing or performance measurements, heavy 3D, special launch flags, a visible window, a persistent profile, or crash and memory tests. The `mcp__playwright-iso__*` tools are one browser per session, shared by the main session and all its subagents (`--isolated` only keeps the profile in memory): use them from the main session or one subagent at a time. Never the shared playwright plugin or the app's Browser pane, which hold one browser and deadlock a second user.
 
@@ -71,8 +71,8 @@ WFP state; the interactive controller owns tray UI. Machine data lives under
 `%AppData%\SecureWall`.
 
 Ask before downloading runtime/build dependencies. Installing/uninstalling the
-service, registering WFP filters, changing audit policy outside a disposable VM,
-or running the real firewall requires explicit user approval and confirmed local
+service, registering WFP filters, changing audit policy, or running the real
+firewall requires explicit user approval and confirmed local
 console access. Never install over remote-only access.
 
 Every GitHub release also updates https://secwall.org. `release.yml` deploys the
